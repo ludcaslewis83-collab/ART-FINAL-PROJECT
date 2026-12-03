@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | TechFix Pro</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #ffffff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #263247;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover,
+        nav .active {
+            color: #2563eb;
+        }
+
+        /* PAGE BANNER */
+
+        .page-banner {
+            background: linear-gradient(120deg, #10182f, #202b43);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-banner h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .page-banner p {
+            color: #b9c3d5;
+            font-size: 15px;
+            max-width: 550px;
+            margin: auto;
+        }
+
+        .breadcrumb {
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: #4b83ff;
+        }
+
+        /* GENERAL SERVICE SECTION */
+
+        .service-section {
+            padding: 65px 5%;
+        }
+
+        .service-container {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .service-container.reverse .service-image {
+            order: -1;
+        }
+
+        .service-info .price-tag {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .service-info h2 {
+            font-size: 27px;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        .service-info p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .service-info ul {
+            list-style: none;
+            margin-bottom: 22px;
+        }
+
+        .service-info ul li {
+            font-size: 14px;
+            color: #536174;
+            margin-bottom: 7px;
+        }
+
+        .service-info ul li::before {
+            content: "✓";
+            color: #2563eb;
+            font-weight: bold;
+            margin-right: 9px;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+        }
+
+        .book-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 23px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(37,99,235,0.25);
+        }
+
+        .book-btn:hover {
+            background: #174bc0;
+        }
+
+        .light-section {
+            background: #f6f8fc;
+        }
+
+        /* PRICING SECTION */
+
+        .pricing-section {
+            background: #f6f8fc;
+            padding: 75px 5%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin: 8px 0;
+            color: #111827;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 12px;
+            padding: 30px 22px;
+            text-align: center;
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #2563eb;
+        }
+
+        .popular-label {
+            background: #2563eb;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        .pricing-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #2563eb;
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        .price span {
+            font-size: 13px;
+            color: #718096;
+            font-weight: normal;
+        }
+
+        .pricing-card p {
+            color: #718096;
+            font-size: 13px;
+            margin: 12px 0 20px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .pricing-card ul li {
+            padding: 9px 0;
+            border-bottom: 1px solid #edf0f5;
+            color: #536174;
+            font-size: 13px;
+        }
+
+        .pricing-card ul li::before {
+            content: "✓";
+            color: #35b995;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .pricing-btn {
+            display: block;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .pricing-btn:hover,
+        .pricing-card.popular .pricing-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* REPAIR PROCESS */
+
+        .process-section {
+            padding: 75px 5%;
+            text-align: center;
+        }
+
+        .process-container {
+            max-width: 1100px;
+            margin: 50px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-step {
+            position: relative;
+            padding: 10px;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            border: 2px solid #2563eb;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2563eb;
+            font-size: 22px;
+            font-weight: bold;
+            margin: auto auto 15px;
+            background: white;
+        }
+
+        .process-step h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10182f;
+            color: white;
+            padding: 55px 5% 20px;
+        }
+
+        .footer-container {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 35px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 17px;
+            font-size: 17px;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #aebbd0;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            border-top: 1px solid #29344b;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #8997ad;
+            font-size: 12px;
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .page-banner h1 {
+                font-size: 29px;
+            }
+
+            .service-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .service-container.reverse .service-image {
+                order: 0;
+            }
+
+            .service-image img {
+                height: 250px;
+            }
+
+            .pricing-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .process-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .process-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .service-info h2 {
+                font-size: 23px;
+            }
+
+            .section-title {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <a href="index.html" class="logo">⚙ TechFix Pro</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="blog.html">Media</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+        <h1>Our Services</h1>
+
+        <p>
+            Comprehensive repair solutions for every device in your life.
+            Quality parts, expert hands, guaranteed results.
+        </p>
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> &nbsp; › &nbsp; Services
+        </div>
+    </section>
+
+
+    <!-- SMARTPHONE REPAIR -->
+
+    <section class="service-section">
+        <div class="service-container">
+
+            <div class="service-info">
+
+                <span class="price-tag">◆ Starting from $49</span>
+
+                <h2>Smartphone Repair</h2>
+
+                <p>
+                    From cracked screens to water damage, our smartphone
+                    repair service covers all major brands including
+                    iPhone, Samsung, Google Pixel and more. We use
+                    high-quality replacement parts that match or exceed
+                    OEM standards.
+                </p>
+
+                <ul>
+                    <li>Screen replacement and glass repair</li>
+                    <li>Battery replacement and optimization</li>
+                    <li>Charging port and dock connector fixes</li>
+                    <li>Water damage recovery and cleaning</li>
+                    <li>Camera and speaker repairs</li>
+                    <li>Motherboard and logic board repairs</li>
+                </ul>
+
+                <a href="contact.html" class="book-btn">▣ Book Repair</a>
+
+            </div>
+
+            <div class="service-image">
+                <img src="images/phone.JPG" alt="Smartphone repair">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LAPTOP REPAIR -->
+
+    <section class="service-section light-section">
+        <div class="service-container reverse">
+
+            <div class="service-info">
+
+                <span class="price-tag">◆ Starting from $79</span>
+
+                <h2>Laptop & Computer Repair</h2>
+
+                <p>
+                    Whether it's a slow performance issue, broken screen,
+                    or hardware failure, our laptop specialists diagnose
+                    and fix problems fast. We service MacBook, Dell, HP,
+                    Lenovo and custom builds.
+                </p>
+
+                <ul>
+                    <li>Screen and keyboard replacement</li>
+                    <li>SSD and RAM upgrades</li>
+                    <li>Virus and malware removal</li>
+                    <li>Overheating and fan repairs</li>
+                    <li>Data recovery and backup</li>
+                    <li>Operating system installation</li>
+                </ul>
+
+                <a href="contact.html" class="book-btn">▣ Book Repair</a>
+
+            </div>
+
+            <div class="service-image">
+                <img src="images/comp.JPG" alt="Laptop computer repair">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- TABLET REPAIR -->
+
+    <section class="service-section">
+        <div class="service-container">
+
+            <div class="service-info">
+
+                <span class="price-tag">◆ Starting from $59</span>
+
+                <h2>Tablet & iPad Repair</h2>
+
+                <p>
+                    Tablets are essential for work and play. Our
+                    technicians are trained to handle delicate tablet
+                    repairs with precision, ensuring your device returns
+                    in perfect working condition.
+                </p>
+
+                <ul>
+                    <li>Cracked glass and digitizer replacement</li>
+                    <li>Battery replacement</li>
+                    <li>Software troubleshooting</li>
+                    <li>Data recovery</li>
+                    <li>Charging port repair</li>
+                    <li>Button and connector fixes</li>
+                </ul>
+
+                <a href="contact.html" class="book-btn">▣ Book Repair</a>
+
+            </div>
+
+            <div class="service-image">
+                <img src="images/tablet.jpg" alt="Tablet and iPad repair">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PRICING PLANS -->
+
+    <section class="pricing-section">
+
+        <span class="section-label">$ PRICING</span>
+
+        <h2 class="section-title">Repair Pricing Plans</h2>
+
+        <p class="section-description">
+            Transparent pricing with no hidden fees. Choose the plan that fits your needs.
+        </p>
+
+        <div class="pricing-container">
+
+            <!-- BASIC PLAN -->
+
+            <div class="pricing-card">
+
+                <h3>Basic Repair</h3>
+
+                <div class="price">$49<span>/service</span></div>
+
+                <p>Ideal for simple fixes and diagnostics.</p>
+
+                <ul>
+                    <li>Free diagnostic</li>
+                    <li>Screen protector installation</li>
+                    <li>Software cleanup</li>
+                    <li>30-day warranty</li>
+                    <li>Standard turnaround</li>
+                </ul>
+
+                <a href="contact.html" class="pricing-btn">Get Started</a>
+
+            </div>
+
+
+            <!-- STANDARD PLAN -->
+
+            <div class="pricing-card popular">
+
+                <span class="popular-label">MOST POPULAR</span>
+
+                <h3>Standard Repair</h3>
+
+                <div class="price">$99<span>/service</span></div>
+
+                <p>Our most comprehensive single-device repair.</p>
+
+                <ul>
+                    <li>Free diagnostic</li>
+                    <li>Premium parts</li>
+                    <li>Data backup included</li>
+                    <li>90-day warranty</li>
+                    <li>Same-day service</li>
+                </ul>
+
+                <a href="contact.html" class="pricing-btn">Get Started</a>
+
+            </div>
+
+
+            <!-- BUSINESS PLAN -->
+
+            <div class="pricing-card">
+
+                <h3>Business Support</h3>
+
+                <div class="price">$199<span>/month</span></div>
+
+                <p>Ongoing support for businesses with multiple devices.</p>
+
+                <ul>
+                    <li>Unlimited diagnostics</li>
+                    <li>Priority service</li>
+                    <li>On-site visits</li>
+                    <li>1-year warranty</li>
+                    <li>Dedicated account manager</li>
+                </ul>
+
+                <a href="contact.html" class="pricing-btn">Contact Sales</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- REPAIR PROCESS -->
+
+    <section class="process-section">
+
+        <span class="section-label">⚙ HOW IT WORKS</span>
+
+        <h2 class="section-title">Our Repair Process</h2>
+
+        <p class="section-description">
+            Simple, transparent, and hassle-free from start to finish.
+        </p>
+
+        <div class="process-container">
+
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Diagnose</h3>
+                <p>
+                    Bring your device in for a free, no-obligation
+                    diagnostic assessment.
+                </p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Quote</h3>
+                <p>
+                    Receive a transparent quote with no hidden fees
+                    before any work begins.
+                </p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Repair</h3>
+                <p>
+                    Our certified technicians fix your device using
+                    quality parts.
+                </p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Return</h3>
+                <p>
+                    Pick up your fully functional device, backed
+                    by our warranty.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+
+                <h3>⚙ TechFix Pro</h3>
+
+                <p>
+                    Your trusted partner for all electronic repairs.
+                    We bring your devices back to life with expert
+                    care and quality parts.
+                </p>
+
+                <p>Facebook &nbsp; Instagram &nbsp; LinkedIn</p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>About</h3>
+
+                <a href="about.html">Our Story</a>
+                <a href="about.html">Team</a>
+                <a href="about.html">Careers</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Resources</h3>
+
+                <a href="blog.html">Blog</a>
+                <a href="services.html">Repair Guides</a>
+                <a href="services.html">Warranty Info</a>
+                <a href="contact.html">FAQs</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>📍 123 Tech Street, Innovation City</p>
+                <p>☎ +1 (555) 123-4567</p>
+                <p>✉ hello@techfixpro.com</p>
+                <p>◷ Mon-Sat: 9AM – 7PM</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TechFix Pro Electronic Repair. All rights reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>
